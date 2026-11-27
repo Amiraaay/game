@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة أبطال الثقافة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4dc;--card:#fff;--ink:#3b2a14;--pri:#e08a00;--pri2:#b36b00;--ok:#2e9e5b;--bad:#d64545;--line:#f0d9a8;--y:#ffd45a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2112;--card:#3a2e1a;--ink:#fbeccb;--line:#5a4726}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center;padding:14px}
+#app{width:100%;max-width:660px}
+.card,.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 4px 0 var(--line)}
+.center{text-align:center}
+h1{font-size:1.55rem;margin:6px 0 10px;color:var(--pri2);text-align:center}
+h2{font-size:1.2rem;margin:0 0 8px}
+p,li{line-height:1.9;font-size:1.05rem}
+ul{padding-inline-start:22px;margin:6px 0}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:16px;font-weight:700;font-size:1.05rem;color:inherit}
+.btn{background:var(--pri);color:#fff;padding:12px 26px;display:block;margin:12px auto 0;box-shadow:0 4px 0 var(--pri2)}
+.btn.g{background:#8a7a5a;box-shadow:0 4px 0 #5f5238;display:inline-block;margin:10px 4px 0}
+.char{display:flex;gap:12px;align-items:center;background:#fff0c2;color:#3b2a14;border-radius:18px;padding:12px 14px;margin:14px 0}
+.char .face{font-size:2.8rem;line-height:1}.char p{margin:0;font-weight:700;font-size:1rem}
+.hd{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.rb{font-size:2.6rem;line-height:1}
+.bubble{flex:1;background:#fff0c2;color:#3b2a14;border-radius:18px;padding:8px 14px;font-weight:700;font-size:.98rem;line-height:1.6;border:2px solid transparent}
+.bubble.ok{background:#d7f5e1;border-color:var(--ok)}.bubble.no{background:#ffe0d6;border-color:var(--bad)}
+.stars{font-weight:900;white-space:nowrap;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 10px}
+.stars small{display:block;font-size:.75rem;font-weight:700}
+.levels{display:grid;gap:12px}
+.pill{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:right;background:var(--c);color:#2b1c05;padding:14px 22px;border-radius:99px;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.pill .pn{font-weight:900;font-size:1.2rem}.pill .pt{grid-column:1;font-weight:700}
+.pill .pm{grid-column:2;grid-row:1/3;align-self:center;font-weight:900}
+.pill[disabled]{filter:grayscale(.8);opacity:.65;cursor:not-allowed}
+.dots{display:flex;gap:5px;margin-bottom:10px}
+.dots i{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.dots i.cur{background:var(--pri)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}
+.tg{font-weight:700;opacity:.8;font-size:.9rem}
+.q{font-size:1.25rem;font-weight:900;margin:4px 0 14px;line-height:1.7}
+.ans{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.mk{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.ans:hover:not([disabled]),.tile:hover:not([disabled]){border-color:var(--pri)}
+.ans.ok,.tile.ok,.slot.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ans.no,.tile.no,.slot.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px}
+.tile.on{border-color:var(--pri);background:var(--y);color:#3b2a14}
+.tile[disabled]{opacity:.55}.tile.ok[disabled],.tile.no[disabled]{opacity:1}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.slot{background:var(--bg);border:2px dashed var(--line);border-radius:12px;min-height:56px;display:grid;place-items:center;font-weight:700;font-size:.8rem;text-align:center;padding:3px}
+.slot.ok,.slot.no{border-style:solid}
+.sw{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff}
+.sw button.on{outline:3px solid var(--pri);outline-offset:2px}
+.pv svg{width:150px;height:170px}
+.row{display:flex;justify-content:space-between;gap:10px;border-inline-start:8px solid var(--c);background:var(--bg);border-radius:12px;padding:8px 14px;margin-bottom:8px;font-weight:700;text-align:right}
+.bigf{font-size:4rem}.score{font-size:2.6rem;font-weight:900;color:var(--pri2);line-height:1.2}.score small{font-size:1rem;color:var(--ink)}
+.rv{border-top:2px dashed var(--line);padding:10px 0;font-size:1rem;line-height:1.8;text-align:right}
+.rv b.g{color:var(--ok)}.rv b.r{color:var(--bad)}.rvl{font-weight:900;color:var(--pri2);margin-top:12px;text-align:right}
+.mute{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:12px;z-index:6;width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.bf{position:fixed;bottom:-3rem;pointer-events:none;z-index:5;animation:fl 5s ease-in forwards}
+@keyframes fl{to{transform:translate(40px,-115vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.bf{display:none}}
+body{background:radial-gradient(circle at 15% 0,#fff6d6,transparent 55%),linear-gradient(160deg,#ffe3a3,#ffc98a 60%,#ffb88a);background-attachment:fixed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(160deg,#241a3d,#2a2112)}}
+.card,.panel{border-radius:26px;box-shadow:0 8px 0 rgba(120,70,0,.18),0 14px 30px rgba(0,0,0,.12)}
+.ban{border-radius:18px;overflow:hidden;margin:0 0 14px;height:110px;border:3px solid var(--line)}
+.ban.hero{height:150px}.ban svg{display:block;width:100%;height:100%}
+.rb{width:58px;height:58px;display:grid;place-items:center;background:#fff;border-radius:50%;border:3px solid var(--y);font-size:2.2rem;animation:bob 2.4s ease-in-out infinite;flex:none}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.bubble{position:relative;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.bubble::before{content:"";position:absolute;right:-16px;top:16px;border:8px solid transparent;border-left-color:#fff0c2}
+.bubble.ok::before{border-left-color:#d7f5e1}.bubble.no::before{border-left-color:#ffe0d6}
+.btn{background:linear-gradient(#ffb02e,#e08a00);transition:transform .15s}.btn:active{transform:translateY(3px)}
+.btn.g{background:linear-gradient(#a89570,#7b6a48)}
+.ans{transition:transform .15s;box-shadow:0 3px 0 var(--line)}.ans:hover:not([disabled]){transform:translateX(-4px)}
+.mk{background:linear-gradient(#ffb02e,#e08a00)}
+.pill{transition:transform .15s;border:3px solid rgba(255,255,255,.7)}.pill:hover:not([disabled]){transform:scale(1.02)}
+.medal{width:120px;height:120px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;font-size:3.4rem;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83d 60%,#c98a00);border:6px solid #fff3b0;box-shadow:0 6px 0 #b36b00,0 0 0 6px rgba(255,200,61,.35);animation:pop .6s}
+@keyframes pop{from{transform:scale(.3) rotate(-30deg)}}
+.dots i{height:10px}.stars{font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.rb,.medal{animation:none}}
+.rb{min-width:58px;width:auto;padding:0 8px;border-radius:30px;font-size:1.7rem}
+.story{background:#fff0c2;color:#3b2a14;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:700;line-height:1.8}
+.mt{margin-bottom:12px}.mrow{display:grid;grid-template-columns:1fr auto 1.2fr;gap:8px;align-items:center;margin-bottom:8px;font-weight:700}
+.pt{width:100%;border-collapse:collapse;margin:8px 0 12px}.pt th,.pt td{border:2px solid var(--line);padding:6px 10px;text-align:center}.pt th{background:var(--y);color:#3b2a14}
+textarea{width:100%;font-family:inherit;font-size:1.05rem;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<button class="mute" id="mute" aria-label="الصوت">🔊</button>
+<div id="app"></div>
+<script>
+var TF=["صح","خطأ"],AR=["الأول","الثاني","الثالث","الرابع"],LET=["أ","ب","ج","د"],COL=["#ff9f1c","#ef476f","#8e44ad","#2ecc71","#38bdf8"];
+function fan(c,d){var s='<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M40 4v10" stroke="#8d6e63" stroke-width="3"/><rect x="30" y="12" width="20" height="8" rx="3" fill="#8d6e63"/><path d="M26 22h28l10 40-10 22H26L16 62z" fill="'+c+'" stroke="#3b2a14" stroke-width="2"/><ellipse cx="40" cy="52" rx="9" ry="14" fill="#fff6c8" opacity=".7"/>';if(d)s+=[[26,40],[54,40],[22,60],[58,60],[40,76]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#fff" opacity=".9"/>'}).join('');return s+'<rect x="26" y="84" width="28" height="8" rx="3" fill="#8d6e63"/></svg>'}
+var A1="النشاط الأول: اختر الإجابة الصحيحة",A2="النشاط الثاني: صح أم خطأ؟",A3="النشاط الثالث: فكّر وأجب";
+function mc(s,q,o,c,f){return{s:s,t:"mc",q:q,o:o,c:c,p:1,f:f}}
+function tf(s,q,c){return{s:s,t:"tf",q:q,o:TF,c:c,p:1}}
+function op(q){return{s:A3,t:"txt",q:q,p:0,f:"شكرًا لمشاركتك يا بطل! إجابة رائعة، وسيقرؤها معلمك."}}
+var L=[
+{n:"مستكشف الأعياد والمناسبات",c:"#ffb347",b:"مستكشف الأعياد",st:"تبدأ رحلتك مع نور وحسام، حيث تتعرف على مظاهر الاحتفال بعيد الفطر المبارك: الملابس الجديدة، والفوانيس الملونة والبالونات، وكعك العيد.",it:[
+mc(A1,"ما العيد الذي تحتفل به نور وأسرتها؟",["عيد الفطر","عيد الأم","عيد الميلاد"],0),
+mc(A1,"من مظاهر الاحتفال بعيد الفطر:",["ارتداء الملابس الجديدة","صناعة الفخار","نسج السجاد"],0),
+mc(A1,"من الأشياء التي تظهر في احتفالات العيد:",["الفوانيس الملونة والبالونات","أدوات الزراعة فقط","أدوات صناعة الفخار"],0,"صحيح! امتلأت الشوارع بالمصابيح والبالونات الملونة."),
+mc(A1,"في أي يوم خرجت نور مع أصدقائها؟",["اليوم الأول","اليوم الثاني","اليوم الثالث"],1),
+tf(A2,"كعك العيد من مظاهر الاحتفال بعيد الفطر.",0),
+tf(A2,"ارتداء الملابس الجديدة من عادات الاحتفال بعيد الفطر.",0),
+tf(A2,"صناعة السجاد هي المظهر الأساسي للاحتفال بعيد الفطر.",1),
+{s:"نشاط إضافي: مظاهر العيد",t:"sel",q:"اختر مظاهر الاحتفال بعيد الفطر (يمكنك اختيار أكثر من إجابة):",o:["ارتداء الملابس الجديدة","زيارة الأقارب","أكل الكحك والبسكويت","تلوين البيض","العيدية"],c:[0,1,2,4],p:1}]},
+{n:"مستكشف عادات شم النسيم والحكايات الشعبية",c:"#86efac",b:"حارس الحكايات والتقاليد",st:"تنطلق مع نور وحسام لاكتشاف عادات شم النسيم، مثل تلوين البيض وزيارة الحدائق، وتستمع إلى الحكايات الشعبية التي يرويها الحكّاؤون والجدة.",it:[
+mc(A1,"في أي فصل نحتفل بشم النسيم؟",["الشتاء","الربيع","الخريف"],1),
+mc(A1,"من عادات الاحتفال بشم النسيم:",["تلوين البيض","ارتداء ملابس الشتاء فقط","صناعة الفخار"],0),
+mc(A1,"مَن يمكنه أن يحكي لنا الحكايات الشعبية؟",["الجدة والحكّاؤون الشعبيون","الرسام فقط","صانع الفخار فقط"],0),
+mc(A1,"أكمل العبارة: كانت نور تفضل الاستماع إلى المنشدين وهم يقصون الحكايات ............",["الرياضية","الشعبية التقليدية","العلمية"],1),
+mc(A1,"ماذا اقترحت نور بدلًا من الذهاب إلى الحديقة؟",["رحلة إلى الصحراء","رحلة نيلية","الذهاب إلى المدرسة"],1),
+mc(A1,"كيف استقبلت الأم فكرة نور؟",["رفضتها","تجاهلتها","أعجبتها وشجعتها"],2),
+tf(A2,"تلوين البيض من عادات شم النسيم.",0),
+tf(A2,"يمكن أن نتعرف على تراثنا من خلال الحكايات الشعبية.",0),
+tf(A2,"زيارة الحدائق من الأنشطة التي وردت في الدرس عند الحديث عن شم النسيم.",0),
+{s:"نشاط إضافي: أطعمة شم النسيم",t:"sel",q:"اختر ما يُؤكل عادةً في شم النسيم:",o:["البيض الملون","الرنجة والفسيخ","الخس والبصل الأخضر","كعك العيد","حلوى المولد"],c:[0,1,2],p:1},
+op("اقترح نشاطًا يمكن أن تقوم به أسرتك للاحتفال بشم النسيم، واذكر كيف يعبّر هذا النشاط عن العادات والتقاليد المصرية.")]},
+{n:"مستكشف الفنون والحرف الشعبية المصرية",c:"#f9a8d4",b:"خبير التراث المصري",st:"تواصل رحلتك مع نور وحسام لاكتشاف فن التحطيب، والناي والمزمار، وحرف صناعة الفخار ونسج السجاد والمشغولات المصنوعة من سعف النخيل.",it:[
+mc(A1,"من أمثلة الفنون الشعبية المصرية:",["التحطيب","لعب ألعاب الفيديو فقط","مشاهدة التلفاز"],0),
+mc(A1,"أي مما يلي يعد من الآلات الموسيقية التقليدية المذكورة في الدرس؟",["الناي والمزمار","الحاسوب","الهاتف المحمول"],0),
+mc(A1,"من أمثلة الحرف التراثية:",["صناعة الفخار ونسج السجاد","كتابة الرسائل الإلكترونية فقط","استخدام الأجهزة الحديثة فقط"],0),
+mc(A1,"مم يُصنع الفخار؟",["من الطين","من الحديد","من الورق"],0),
+mc(A1,"مم يُنسج السجاد التقليدي غالبًا؟",["من الصوف","من الزجاج","من الخشب فقط"],0),
+tf(A1,"التحطيب لعبة شعبية تُمارس بالعصا.",0),
+{s:"النشاط الثاني: صِلْ بين العنصر وما يناسبه",t:"match",q:"صِلْ بين العنصر وما يناسبه: اضغط على الإجابات بالترتيب لتوصلها بكل عنصر.",o:["التحطيب","الناي والمزمار","صناعة الفخار","نسج السجاد"],m:["فن شعبي مصري","آلات موسيقية تقليدية","حرفة تراثية","حرفة يدوية تراثية"],p:2},
+op("لماذا يجب علينا المحافظة على الفنون والحرف الشعبية المصرية؟")]},
+{n:"محطة التقييم النهائي",c:"#c4b5fd",b:"مستكشف الثقافة المصرية",st:"وصلت إلى المحطة الأخيرة في رحلتك! أجب عن الأسئلة لتكتشف كنز الثقافة المصرية.",it:[
+mc(A1,"من عادات الاحتفال بشم النسيم:",["تلوين البيض","صناعة الفخار","نسج السجاد"],0),
+mc(A1,"من الآلات الموسيقية التقليدية المصرية:",["الناي والمزمار","الحاسوب والهاتف","التلفاز والراديو"],0),
+mc(A1,"من الحرف التراثية المصرية:",["صناعة الفخار","استخدام الألعاب الإلكترونية","مشاهدة التلفاز"],0),
+mc("النشاط الثاني: أكمل العبارات الآتية","من مظاهر الاحتفال بعيد الفطر ارتداء .......... الجديدة.",["الملابس","الأدوات","الكتب"],0),
+mc("النشاط الثاني: أكمل العبارات الآتية","من الفنون الشعبية المصرية فن ..........",["التحطيب","البرمجة","التصوير الرقمي"],0),
+mc("النشاط الثاني: أكمل العبارات الآتية","من الحكايات التي تساعدنا على التعرف على التراث الحكايات ..........",["الشعبية","العلمية","الرياضية"],0),
+{s:"النشاط الثالث: سؤال مفتوح",t:"txt",q:"اذكر عادة أو فنًّا شعبيًا مصريًا تعلّمت عنه في هذه الرحلة، واشرح لماذا يجب علينا المحافظة عليه.",p:0,f:"شكرًا لمشاركتك يا بطل! إجابة رائعة، وسيقرؤها معلمك."}]}
+];
+var IC=["🎉","🌷","🎨","🏆"],BN=[0,2,3,1];function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function lg(x,y,c){return '<g transform="translate('+x+','+y+') scale(.38)"><path d="M40 -26V14" stroke="#8d6e63" stroke-width="3"/><rect x="30" y="12" width="20" height="8" rx="3" fill="#8d6e63"/><path d="M26 22h28l10 40-10 22H26L16 62z" fill="'+c+'" stroke="#3b2a14" stroke-width="3"/><ellipse cx="40" cy="52" rx="9" ry="14" fill="#fff6c8" opacity=".8"/><rect x="26" y="84" width="28" height="8" rx="3" fill="#8d6e63"/></g>'}
+function bl(x,y,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="9" ry="11" fill="'+c+'"/><path d="M'+x+' '+(y+11)+'q-4 10 2 20" stroke="#fff" stroke-width="1" fill="none"/>'}
+function ban(k){var o='<svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+if(k==0){o+='<rect width="400" height="110" fill="#2d2a6e"/><rect y="84" width="400" height="26" fill="#1d1a4d"/><circle cx="335" cy="34" r="20" fill="#ffd45a"/><circle cx="344" cy="29" r="17" fill="#2d2a6e"/><g fill="#fff">'+[[30,20],[80,40],[150,14],[210,30],[270,12],[300,50],[120,60]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.8"/>'}).join('')+'</g><path d="M0 8Q100 30 200 8T400 8" stroke="#fff" stroke-width="1.5" fill="none"/>'+[[40,"#ef476f"],[110,"#ffd45a"],[190,"#06d6a0"],[260,"#ff9f1c"]].map(function(p){return lg(p[0],26,p[1])}).join('')+bl(300,76,"#ef476f")+bl(318,82,"#38bdf8")+bl(30,84,"#ffd45a")+bl(370,80,"#ff9f1c")}
+else if(k==1){o+='<rect width="400" height="110" fill="#f6b25a"/><circle cx="70" cy="40" r="26" fill="#ffe08a"/><path d="M0 110V70q40-30 80 0t80 0 80 0 80 0 80 0V110z" fill="#c9742b"/><rect y="92" width="400" height="18" fill="#8a4a1c"/><g transform="translate(250,6) rotate(12 40 50)"><rect x="38" y="0" width="5" height="52" fill="#5b3418"/><ellipse cx="40" cy="68" rx="22" ry="24" fill="#8a4a1c" stroke="#3b2a14" stroke-width="2"/><circle cx="40" cy="68" r="8" fill="#3b2a14"/><path d="M-6 40L96 92" stroke="#3b2a14" stroke-width="2"/></g><circle cx="140" cy="52" r="12" fill="#f1c9a0"/><path d="M126 50a14 12 0 0 1 28 0z" fill="#fff"/><path d="M118 100q0-38 22-38t22 38z" fill="#2b6cb0"/><circle cx="190" cy="76" r="8" fill="#f1c9a0"/><path d="M178 100q0-20 12-20t12 20z" fill="#ef476f"/><circle cx="215" cy="80" r="7" fill="#f1c9a0"/><path d="M205 100q0-16 10-16t10 16z" fill="#06d6a0"/>'}
+else if(k==2){o+='<rect width="400" height="110" fill="#bfe9ff"/><circle cx="60" cy="30" r="18" fill="#ffd45a"/><rect y="70" width="400" height="40" fill="#2b8fd6"/><path d="M0 84q25-6 50 0t50 0M200 96q25-6 50 0t50 0" stroke="#7fc8f5" stroke-width="2" fill="none"/><ellipse cx="40" cy="120" rx="120" ry="48" fill="#58b13c"/><ellipse cx="390" cy="120" rx="100" ry="46" fill="#6cc24a"/><path d="M160 84h90l-14 12h-62z" fill="#8a4a1c"/><path d="M206 30V82L246 82z" fill="#fff"/><path d="M204 38V82L170 82z" fill="#fff6c8"/><path d="M205 28v56" stroke="#5b3418" stroke-width="2"/><ellipse cx="30" cy="92" rx="7" ry="9" fill="#ef476f"/><ellipse cx="52" cy="98" rx="7" ry="9" fill="#ffd45a"/><ellipse cx="72" cy="94" rx="7" ry="9" fill="#a855f7"/><ellipse cx="380" cy="92" rx="7" ry="9" fill="#38bdf8"/><path d="M26 92l8-3M48 98l8-3M68 94l8-3" stroke="#fff" stroke-width="2"/>'}
+else{o+='<rect width="400" height="110" fill="#ffd9c7"/><rect y="88" width="400" height="22" fill="#8a4a1c"/><path d="M60 88q-22-10-14-34q4-8 12-10v-8h16v8q8 2 12 10q8 24-14 34z" fill="#c9742b" stroke="#8a4a1c" stroke-width="2"/><path d="M50 62h36M48 72h40" stroke="#ffd45a" stroke-width="3"/><path d="M150 88q-14 0-14-16q0-14 10-20v-16h12v16q10 6 10 20q0 16-18 16z" fill="#7dd3fc" opacity=".85" stroke="#3b82c4" stroke-width="2"/>'+lg(225,30,"#ef476f")+'<rect x="290" y="22" width="90" height="62" fill="#b83b3b" stroke="#ffd45a" stroke-width="3"/><path d="M335 30l22 22-22 22-22-22z" fill="#ffd45a"/><path d="M335 40l12 12-12 12-12-12z" fill="#2d2a6e"/><path d="M296 84v6M308 84v6M320 84v6M332 84v6M344 84v6M356 84v6M368 84v6" stroke="#ffd45a" stroke-width="2"/>'}
+return o+'</svg>'}
+function hero(){return '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#ffd89a"/><circle cx="320" cy="50" r="26" fill="#ff9f1c"/><path d="M40 112L120 40L200 112z" fill="#e7b25a"/><path d="M120 40L200 112H150z" fill="#c98f3a"/><path d="M170 112L235 58L300 112z" fill="#e0a64c"/><rect y="108" width="400" height="42" fill="#f3d089"/><path d="M0 128q50-10 100 0t100 0 100 0 100 0V150H0z" fill="#2b8fd6"/><path d="M352 130q-4-30 2-50" stroke="#5b3418" stroke-width="5" fill="none"/><g fill="#2e9e5b"><ellipse cx="338" cy="80" rx="20" ry="6" transform="rotate(-25 338 80)"/><ellipse cx="370" cy="80" rx="20" ry="6" transform="rotate(25 370 80)"/><ellipse cx="354" cy="72" rx="6" ry="18"/></g><circle cx="40" cy="30" r="14" fill="#fff6c8"/><circle cx="46" cy="26" r="12" fill="#ffd89a"/>'+lg(100,18,"#ef476f")+lg(140,22,"#06d6a0")+'</svg>'}
+var TOTAL=0;L.forEach(function(l){l.max=l.it.reduce(function(a,i){return a+i.p},0)+1;TOTAL+=l.max});
+var S,app=document.getElementById("app"),AC,muted=false;
+function init(){S={sc:0,done:[],pts:[0,0,0,0],l:0,i:0,res:[],bok:0,ans:false,col:COL[0],dot:1,rv:[],fan:null,co:[]}}
+function tn(f,s,d,v){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d+.02)}
+function beep(k){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume();var t=AC.currentTime,q={ok:[784,988,1319],no:[196,155],ck:[520],lv:[523,659,784,988,1319],fin:[523,659,784,1047,1319,1568,1319,1568]}[k];q.forEach(function(f,i){var s=t+i*(k=="no"?.24:k=="ok"?.08:.11);tn(f,s,.5,.12);tn(f*2,s,.25,.04)})}catch(e){}}
+function clap(){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume();var t=AC.currentTime+.2,D=5.5,sr=AC.sampleRate,bufs=[0,1,2].map(function(v){var n=Math.floor(sr*(.04+v*.02)),b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2+v);return b});for(var k=0;k<260;k++){var u=Math.random(),e=Math.pow(Math.sin(Math.PI*Math.min(1,u*.98+.01)),.6);if(Math.random()>e)continue;var s=t+u*D,o=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();o.buffer=bufs[k%3];o.playbackRate.value=.7+Math.random()*.7;f.type="bandpass";f.frequency.value=900+Math.random()*3000;f.Q.value=.7;g.gain.value=(.12+Math.random()*.3)*e;o.connect(f);f.connect(g);g.connect(AC.destination);o.start(s)}}catch(e){}}
+document.getElementById("mute").onclick=function(){muted=!muted;this.textContent=muted?"🔇":"🔊";beep("ck")};
+function fly(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var E=["🎉","⭐","🌙","🎨","🏺"];for(var k=0;k<12;k++){var s=document.createElement("span");s.className="bf";s.textContent=E[k%5];s.style.cssText="left:"+Math.random()*90+"%;animation-delay:"+Math.random()*2+"s;font-size:"+(1.4+Math.random()*1.6)+"rem";document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),7500)}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function hd(m){return '<header class="hd"><div class="rb">👧👦</div><div class="bubble" id="bb" aria-live="polite">'+m+'</div><div class="stars">⭐ <b id="sc">'+S.sc+'</b><small>/ '+TOTAL+'</small></div></header>'}
+function bub(m,k){var b=document.getElementById("bb");b.textContent=m;b.className="bubble "+(k||"")}
+function start(){init();app.innerHTML='<div class="card"><div class="ban hero">'+hero()+'</div><h1>أهلاً بك في رحلة أبطال الثقافة!</h1><p class="center"><b>رحلة اكتشاف ثقافتنا المصرية مع نور وحسام</b></p><p>مرحبًا يا بطل! هل أنت مستعد لخوض رحلة ممتعة لاكتشاف ثقافتنا المصرية؟<br>هيا نتعرف على عاداتنا وتقاليدنا وتراثنا من خلال أربعة مستويات مليئة بالتحديات، حتى نصل إلى كنز الثقافة المصرية.</p><div class="char"><span class="face">👧👦</span><p>أهلاً يا أصدقائي! نحن نور وحسام، صديقاكم في هذه الرحلة، وسنساعدكم في اكتشاف أسرار ثقافتنا. هل أنتم مستعدون؟</p></div></div><div class="card"><h2>كيف تلعب؟</h2><ul><li>تتكون الرحلة من أربعة مستويات: ثلاث مراحل ثم محطة التقييم النهائي.</li><li>استمع جيدًا لتعليمات المعلم قبل البدء في كل مرحلة.</li><li>اقرأ السؤال جيدًا، ثم اختر الإجابة الصحيحة من بين الاختيارات.</li><li>ستظهر لك رسالة توضح إذا كانت إجابتك صحيحة أم خاطئة، وسنساعدك على فهم الإجابة الصحيحة.</li><li>لكل سؤال محاولة واحدة، فتعلّم من أخطائك وحاول دائمًا.</li><li>التزم بالاحترام والتعاون مع زملائك.</li><li>يفتح المستوى التالي بعد إنهاء الذي قبله، وتحصل على شارة تقديرية عند إتمام كل مرحلة.</li><li>أكمل جميع المراحل لتحصل على لقب «مستكشف الثقافة المصرية».</li></ul><h2>نظام النقاط</h2><table class="pt"><tr><th>الإنجاز</th><th>النقاط</th></tr><tr><td>الإجابة الصحيحة عن سؤال</td><td>نقطة واحدة</td></tr><tr><td>إتمام نشاط التوصيل بنجاح</td><td>نقطتان</td></tr><tr><td>المشاركة الفعالة والتعاون مع الزملاء</td><td>نقطة إضافية</td></tr><tr><td>إتمام المرحلة بنجاح</td><td>الحصول على الشارة الخاصة بالمرحلة</td></tr></table><h2>الشارات</h2><p>🎉 مستكشف الأعياد · 🌷 حارس الحكايات والتقاليد · 🎨 خبير التراث المصري · 🏆 مستكشف الثقافة المصرية</p><div class="char"><span class="face">👧👦</span><p>ركز جيدًا يا بطل، فكل إجابة صحيحة تقربك من الفوز!</p></div><button class="btn" onclick="beep(\'ck\');map()">هيا نبدأ</button></div>'}
+function map(){var h=hd("اختر مستوى لتبدأ. المستوى التالي يفتح بعد إنهاء الذي قبله.")+'<main class="levels">';L.forEach(function(l,k){var dn=S.done.indexOf(k)>-1,lk=k>0&&S.done.indexOf(k-1)<0;h+='<button class="pill" style="--c:'+l.c+'" '+(lk||dn?"disabled":"")+' onclick="go('+k+')"><span class="pn">'+IC[k]+' المستوى '+AR[k]+'</span><span class="pt">'+l.n+'</span><span class="pm">'+(dn?"✅ "+S.pts[k]+" من "+l.max+" ⭐":lk?"🔒 مقفل":"⭐ حتى "+l.max)+'</span></button>'});app.innerHTML=h+"</main>"}
+function go(k){beep("ck");S.l=k;S.i=0;S.pts[k]=0;S.bok=0;S.res=[];ask()}
+function ask(){var l=L[S.l],it=l.it[S.i],h=hd(it.s||"اقرأ السؤال جيدًا ثم اختر إجابتك."),ix=[],k;S.ans=false;
+h+='<main class="panel"><div class="ban">'+ban(BN[S.l])+'</div>'+(S.i==0?'<div class="story">'+l.st+'</div>':'')+'<div class="dots">'+l.it.map(function(_,k){return '<i class="'+(k<S.i?(S.res[k]?"ok":"no"):k==S.i?"cur":"")+'"></i>'}).join("")+'</div><div class="tg">المرحلة '+AR[S.l]+": "+l.n+"، سؤال "+(S.i+1)+" من "+l.it.length+(it.p?"، "+it.p+" ⭐":"")+'</div><div class="q">'+it.q+'</div><div id="bd">';
+if(it.o)for(k=0;k<it.o.length;k++)ix.push(k);
+if(it.t=="mc"||it.t=="tf"){if(it.t=="mc")ix=shuf(ix);ix.forEach(function(o,p){h+='<button class="ans" data-o="'+o+'" onclick="pick('+o+')"><span class="mk">'+(it.t=="tf"?(o?"✖":"✔"):LET[p])+"</span><span>"+it.o[o]+"</span></button>"})}
+else if(it.t=="match"){S.seq=[];h+='<div class="mt">'+it.o.map(function(x){return '<div class="mrow"><b>'+x+'</b><span>⬅</span><span class="slot">؟</span></div>'}).join("")+'</div><div class="tiles">';shuf(ix).forEach(function(o){h+='<button class="tile" data-o="'+o+'" onclick="tap('+o+',this)">'+it.m[o]+"</button>"});h+='</div><button class="btn g" id="rs" onclick="ask()">إعادة التوصيل</button>'}
+else if(it.t=="sel"){S.sel=[];h+='<div class="tiles">';ix.forEach(function(o){h+='<button class="tile" data-o="'+o+'" onclick="tg('+o+',this)">'+it.o[o]+"</button>"});h+='</div><button class="btn" id="cb" onclick="cf()">تأكيد اختياري</button>'}
+else{h+='<textarea id="ta" rows="4" placeholder="اكتب إجابتك هنا..."></textarea><button class="btn" id="cb" onclick="txt()">تأكيد إجابتي</button>'}
+app.innerHTML=h+'</div><div id="fb" class="center"></div></main>'}
+function ans(ok,cor,chosen,open){if(S.ans)return;S.ans=true;var l=L[S.l],it=l.it[S.i],last=S.i==l.it.length-1;if(ok&&it.p){S.sc+=it.p;S.pts[S.l]+=it.p}S.res[S.i]=ok;if(chosen!==undefined)S.rv.push({l:S.l,q:it.q,c:chosen,r:cor,ok:ok,o:!!open});document.getElementById("sc").textContent=S.sc;["rs","cb"].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()});
+bub(ok?(it.f||"أحسنت! إجابة صحيحة"+(it.p?" +"+it.p+(it.p>1?" نقطتان":" نقطة"):"")+"!"):"لم تحصل على نقاط هذه المرة، لا بأس! الإجابة الصحيحة هي: "+cor,ok?"ok":"no");beep(ok?"ok":"no");document.getElementById("fb").innerHTML='<button class="btn" onclick="nxt()">'+(last?"احصل على الشارة 🏅":"التالي")+"</button>"}
+function txt(){if(S.ans)return;var v=document.getElementById("ta").value.trim();if(v.length<3){bub("اكتب إجابتك أولًا يا بطل ✍️","no");return}document.getElementById("ta").disabled=true;ans(true,"",v,true)}
+function pick(o){if(S.ans)return;var it=L[S.l].it[S.i];document.querySelectorAll(".ans").forEach(function(b){b.disabled=true;var v=+b.dataset.o;if(v==it.c)b.classList.add("ok");else if(v==o)b.classList.add("no")});ans(o==it.c,it.o[it.c],it.o[o])}
+function tap(o,b){if(S.ans)return;var it=L[S.l].it[S.i],sl=document.querySelectorAll(".slot");S.seq.push(o);b.disabled=true;sl[S.seq.length-1].textContent=it.m[o];beep("ck");if(S.seq.length==it.o.length){var ok=S.seq.every(function(v,k){return v==k});sl.forEach(function(x){x.classList.add(ok?"ok":"no")});ans(ok,it.o.map(function(x,i){return x+" ⬅ "+it.m[i]}).join("، "),S.seq.map(function(v,i){return it.o[i]+" ⬅ "+it.m[v]}).join("، "))}}
+function tg(o,b){if(S.ans)return;var i=S.sel.indexOf(o);if(i<0)S.sel.push(o);else S.sel.splice(i,1);b.classList.toggle("on");beep("ck")}
+function cf(){if(S.ans)return;var it=L[S.l].it[S.i],c=it.c,ok=c.length==S.sel.length&&c.every(function(v){return S.sel.indexOf(v)>-1});document.querySelectorAll(".tile").forEach(function(b){var v=+b.dataset.o;b.disabled=true;b.classList.remove("on");if(c.indexOf(v)>-1)b.classList.add("ok");else if(S.sel.indexOf(v)>-1)b.classList.add("no")});ans(ok,c.map(function(i){return it.o[i]}).join("، "),S.sel.map(function(i){return it.o[i]}).join("، ")||"لم تختر شيئًا")}
+function colr(c,b){S.col=c;document.getElementById("pv").innerHTML=fan(c,S.dot);document.querySelectorAll(".sw button").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+function dott(){S.dot=S.dot?0:1;document.getElementById("pv").innerHTML=fan(S.col,S.dot)}
+function craftOk(){S.fan={c:S.col,d:S.dot};ans(true,"")}
+function nxt(){beep("ck");var l=L[S.l];if(S.i<l.it.length-1){S.i++;ask()}else{S.done.push(S.l);end()}}
+function end(){var l=L[S.l],all=S.done.length==L.length;beep("lv");fly();app.innerHTML=hd(all?"وصلت إلى كنز الثقافة المصرية!":"أحسنت! حصلت على شارة جديدة.")+'<main class="panel center"><div class="medal">'+IC[S.l]+'</div><h2>🏅 شارة «'+l.b+'»</h2><p>أنهيت المرحلة وجمعت <b id="pp">'+S.pts[S.l]+"</b> من "+l.max+' ⭐</p><button class="btn g" id="co" onclick="coop()">⭐ نقطة المشاركة والتعاون (يمنحها المعلم)</button><button class="btn" onclick="'+(all?"finish()":"map()")+'">'+(all?"شاهد لوحة الشرف":"العودة إلى المراحل")+"</button></main>"}
+function coop(){if(S.co[S.l])return;S.co[S.l]=1;S.sc++;S.pts[S.l]++;document.getElementById("sc").textContent=S.sc;document.getElementById("pp").textContent=S.pts[S.l];var b=document.getElementById("co");b.disabled=true;b.textContent="✅ تم منح نقطة المشاركة";beep("ok")}
+function finish(){clap();fly();var rows=L.map(function(l,k){return '<div class="row" style="--c:'+l.c+'"><span>'+IC[k]+" "+l.b+"</span><b>"+S.pts[k]+" / "+l.max+" ⭐</b></div>"}).join(""),rv='<div class="card"><h2>مراجعة الإجابات</h2>',cur=-1;
+S.rv.forEach(function(a){if(a.l!=cur){cur=a.l;rv+='<div class="rvl">'+AR[cur]+": "+L[cur].n+"</div>"}rv+='<div class="rv">'+(a.o?"📝 "+a.q+"<br>إجابتك: <b>"+esc(a.c)+"</b>":(a.ok?"✅ ":"❌ ")+a.q+"<br>"+(a.ok?"":'إجابتك: <b class="r">'+a.c+"</b><br>")+'الإجابة الصحيحة: <b class="g">'+a.r+"</b>")+"</div>"});
+app.innerHTML=hd("مبروك! أنت الآن مستكشف الثقافة المصرية.")+'<main class="panel center"><div class="bigf">🏆</div><h1>لوحة الشرف</h1><div class="score">'+S.sc+" <small>من "+TOTAL+" نقطة</small></div><h2>لقبك: مستكشف الثقافة المصرية</h2>"+rows+'<p>يشكرك المعلم على مشاركتك، ويشجعك على المحافظة على العادات والتقاليد المصرية والتعرف على تراث وطنك. أحسنت لإتمام الرحلة التعليمية!</p></main>'+rv+'</div><div class="card"><button class="btn" onclick="beep(\'ck\');start()">إعادة اللعب</button><button class="btn g" style="display:block;margin:10px auto 0" onclick="start()">الخروج</button></div>'}
+start();
+</script>
+</body>
+</html>
